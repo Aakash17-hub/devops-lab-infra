@@ -51,14 +51,14 @@
 - name: Check for AWS CLI
   ansible.builtin.stat:
     path: /usr/local/bin/aws
-  register: awscli
+  register: jenkins_awscli
 
 - name: Install AWS CLI v2 (pinned)
-  when: not awscli.stat.exists
+  when: not jenkins_awscli.stat.exists
   block:
     - name: Download the AWS CLI installer
       ansible.builtin.get_url:
-        url: "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-{{ awscli_version }}.zip"
+        url: "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-{{ jenkins_awscli_version }}.zip"
         dest: /tmp/awscliv2.zip
         mode: "0644"
 
@@ -75,7 +75,7 @@
 
 - name: Install kubectl (pinned, checksum verified)
   ansible.builtin.get_url:
-    url: "https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/amd64/kubectl"
-    checksum: "sha256:https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/amd64/kubectl.sha256"
+    url: "https://dl.k8s.io/release/{{ jenkins_kubectl_version }}/bin/linux/amd64/kubectl"
+    checksum: "sha256:https://dl.k8s.io/release/{{ jenkins_kubectl_version }}/bin/linux/amd64/kubectl.sha256"
     dest: /usr/local/bin/kubectl
     mode: "0755"

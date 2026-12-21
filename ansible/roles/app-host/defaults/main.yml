@@ -1,5 +1,8 @@
 ---
 gitlab_runner_version: "19.4.1-1"
+# apt source; the rendered file matches the one GitLab's own installer writes.
+gitlab_runner_apt_keyring: /etc/apt/keyrings/runner_gitlab-runner-archive-keyring.gpg
+gitlab_runner_apt_url: https://packages.gitlab.com/runner/gitlab-runner/ubuntu
 app_name: production-devops-app
 app_dir: /opt/production-devops-app
 app_docker_users: [ubuntu, gitlab-runner]

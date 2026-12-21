@@ -26,8 +26,8 @@
       # this file was generated for
       # the repository at https://packages.gitlab.com/runner/gitlab-runner/ubuntu
 
-      deb [signed-by=/etc/apt/keyrings/runner_gitlab-runner-archive-keyring.gpg] https://packages.gitlab.com/runner/gitlab-runner/ubuntu {{ ansible_distribution_release }} main
-      deb-src [signed-by=/etc/apt/keyrings/runner_gitlab-runner-archive-keyring.gpg] https://packages.gitlab.com/runner/gitlab-runner/ubuntu {{ ansible_distribution_release }} main
+      deb [signed-by={{ gitlab_runner_apt_keyring }}] {{ gitlab_runner_apt_url }} {{ ansible_distribution_release }} main
+      deb-src [signed-by={{ gitlab_runner_apt_keyring }}] {{ gitlab_runner_apt_url }} {{ ansible_distribution_release }} main
   register: runner_repo
 
 - name: Install GitLab Runner (pinned)

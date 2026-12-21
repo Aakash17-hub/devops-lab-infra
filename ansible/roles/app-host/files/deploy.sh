@@ -25,8 +25,8 @@ docker run -d --name "$NAME" --restart unless-stopped \
 
 # 1) candidate healthy hai? (live ab bhi purane par hai)
 ok=""
-for i in $(seq 1 15); do
-  if curl -fsS "http://127.0.0.1:$NEW/health" | grep -q "\"version\":\"$TAG\""; then ok=1; break; fi
+for _ in $(seq 1 15); do
+  if grep -q "\"version\":\"$TAG\"" <<< "$(curl -fsS "http://127.0.0.1:$NEW/health")"; then ok=1; break; fi
   sleep 2
 done
 if [ -z "$ok" ]; then
@@ -44,7 +44,7 @@ systemctl reload nginx
 
 # 3) live endpoint verify, fail ho to turant rollback
 sleep 1
-if curl -fsS http://127.0.0.1:8080/health | grep -q "\"version\":\"$TAG\""; then
+if grep -q "\"version\":\"$TAG\"" <<< "$(curl -fsS http://127.0.0.1:8080/health)"; then
   echo "SWITCHED to $NEW. Rollback container still on $CURRENT"
 else
   cp "$CONF.bak" "$CONF"; nginx -t && systemctl reload nginx
