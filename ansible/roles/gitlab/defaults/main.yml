@@ -2,7 +2,11 @@
 gitlab_version: "19.4.1-ce.0"
 gitlab_external_url: "http://{{ ansible_host }}"
 
-swap_files:
+# apt source; the rendered file matches the one GitLab's own installer writes.
+gitlab_apt_keyring: /etc/apt/keyrings/gitlab_gitlab-ce-archive-keyring.gpg
+gitlab_apt_url: "https://packages.gitlab.com/gitlab/gitlab-ce/ubuntu/{{ ansible_distribution_release }}"
+
+gitlab_swap_files:
   - path: /swapfile
     size: 2G
   - path: /swapfile2

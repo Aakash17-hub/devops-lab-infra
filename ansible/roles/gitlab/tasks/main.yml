@@ -6,8 +6,8 @@
   ansible.builtin.command: "fallocate -l {{ item.size }} {{ item.path }}"
   args:
     creates: "{{ item.path }}"
-  loop: "{{ swap_files }}"
-  register: swap_new
+  loop: "{{ gitlab_swap_files }}"
+  register: gitlab_swap_new
 
 - name: Lock down swap file permissions
   ansible.builtin.file:
@@ -15,21 +15,23 @@
     owner: root
     group: root
     mode: "0600"
-  loop: "{{ swap_files }}"
+  loop: "{{ gitlab_swap_files }}"
 
-- name: Format and enable new swap files
+# Not a handler on purpose: swap has to be on before the GitLab install further down.
+- name: Format and enable new swap files  # noqa: no-handler
   ansible.builtin.shell: "mkswap {{ item.item.path }} && swapon {{ item.item.path }}"
-  loop: "{{ swap_new.results }}"
+  loop: "{{ gitlab_swap_new.results }}"
   loop_control:
     label: "{{ item.item.path }}"
   when: item.changed
+  changed_when: true
 
 - name: Keep swap files in fstab
   ansible.builtin.lineinfile:
     path: /etc/fstab
     regexp: "^{{ item.path }}\\s"
     line: "{{ item.path }} none swap sw 0 0"
-  loop: "{{ swap_files }}"
+  loop: "{{ gitlab_swap_files }}"
 
 - name: Add the GitLab signing key
   ansible.builtin.shell: >
@@ -48,8 +50,8 @@
       # this file was generated for
       # the repository at https://packages.gitlab.com/gitlab/gitlab-ce/ubuntu/{{ ansible_distribution_release }}
 
-      deb [signed-by=/etc/apt/keyrings/gitlab_gitlab-ce-archive-keyring.gpg] https://packages.gitlab.com/gitlab/gitlab-ce/ubuntu/{{ ansible_distribution_release }} {{ ansible_distribution_release }} main
-      deb-src [signed-by=/etc/apt/keyrings/gitlab_gitlab-ce-archive-keyring.gpg] https://packages.gitlab.com/gitlab/gitlab-ce/ubuntu/{{ ansible_distribution_release }} {{ ansible_distribution_release }} main
+      deb [signed-by={{ gitlab_apt_keyring }}] {{ gitlab_apt_url }} {{ ansible_distribution_release }} main
+      deb-src [signed-by={{ gitlab_apt_keyring }}] {{ gitlab_apt_url }} {{ ansible_distribution_release }} main
   register: gitlab_repo
 
 - name: Install GitLab CE (pinned)

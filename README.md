@@ -1,5 +1,8 @@
 # Segmented Network Lab on AWS — Console Build + Terraform/Ansible
 
+[![Terraform CI](https://github.com/Aakash17-hub/devops-lab-infra/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/Aakash17-hub/devops-lab-infra/actions/workflows/terraform-ci.yml)
+[![Ansible CI](https://github.com/Aakash17-hub/devops-lab-infra/actions/workflows/ansible-ci.yml/badge.svg)](https://github.com/Aakash17-hub/devops-lab-infra/actions/workflows/ansible-ci.yml)
+
 A self-hosted, segmented infrastructure environment on AWS — modeled on a
 production on-prem DMZ/LAN/VPN architecture I built and hardened at work,
 reimplemented here with sanitized names, IPs, and domains for a public
